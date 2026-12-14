@@ -1,0 +1,161 @@
+                       PSA-NSA mixtures: SAR-SMA                       1
+                                   16:36 Monday, December 14, 2026
+
+                        The UNIVARIATE Procedure
+                              Variable:  y
+
+                                Moments
+
+    N                          60    Sum Weights                 60
+    Mean               8.1416E-16    Sum Observations     4.885E-14
+    Std Deviation      6.98357102    Variance            48.7702642
+    Skewness            -0.840886    Kurtosis            -0.6504713
+    Uncorrected SS     2877.44559    Corrected SS        2877.44559
+    Coeff Variation    8.57760E17    Std Error Mean      0.90157514
+
+
+                       Basic Statistical Measures
+ 
+             Location                    Variability
+
+         Mean       0.0000     Std Deviation            6.98357
+         Median     2.4022     Variance                48.77026
+         Mode     -12.2503     Range                   21.69351
+                               Interquartile Range      8.52042
+
+
+                       Tests for Location: Mu0=0
+ 
+            Test           -Statistic-    -----p Value------
+
+            Student's t    t  9.03E-16    Pr > |t|    1.0000
+            Sign           M        10    Pr >= |M|   0.0135
+            Signed Rank    S       103    Pr >= |S|   0.4525
+
+
+                          Tests for Normality
+ 
+      Test                  --Statistic---    ------p Value------
+
+      Shapiro-Wilk          W     0.841200    Pr < W       <.0001
+      Kolmogorov-Smirnov    D     0.199631    Pr > D      <0.0100
+      Cramer-von Mises      W-Sq  0.574095    Pr > W-Sq   <0.0050
+      Anderson-Darling      A-Sq  3.696184    Pr > A-Sq   <0.0050
+
+
+                        Quantiles (Definition 5)
+ 
+                        Level           Quantile
+
+                        100% Max         9.44318
+                        99%              9.44318
+                        95%              8.02146
+                        90%              7.00528
+                        75% Q3           4.88300
+                        50% Median       2.40224
+                        25% Q1          -3.63742
+                        10%            -12.25032
+                        5%             -12.25032
+                        1%             -12.25032
+                        0% Min         -12.25032
+
+
+                          Extreme Observations
+ 
+              ------Lowest------        -----Highest-----
+ 
+                  Value      Obs           Value      Obs
+
+               -12.2503       46         7.56458       13
+               -12.2503       42         7.73363       50
+               -12.2503       40         8.30929       11
+               -12.2503       38         9.32611       30
+               -12.2503       37         9.44318       16
+
+                       PSA-NSA mixtures: SAR-SMA                       2
+                                   16:36 Monday, December 14, 2026
+
+                        The SPATIALREG Procedure
+                             Model: MODEL 1
+                         Dependent Variable: y
+
+                           Model Fit Summary
+
+               Dependent Variable                      y
+               Number of Observations                 60
+               Data Set                       WORK.STEP1
+               Spatial Weights                  WORK.SWM
+               Model                                 SAR
+               Log Likelihood                 -194.08533
+               Maximum Absolute Gradient      2.65455E-8
+               Number of Iterations                   14
+               Optimization Method        Newton-Raphson
+               AIC                             394.17066
+               SBC                             400.45369
+
+                          Algorithm converged.
+
+                          Parameter Estimates
+
+   Parameter  DF   Estimate  Standard Error  t Value  Approx Pr > |t|
+   ---------  --  ---------  --------------  -------  ---------------
+   Intercept   1  -0.085725        0.748695    -0.11           0.9088
+   _rho        1   0.466315        0.104388     4.47           <.0001
+   _sigma2     1  33.610578        6.451521     5.21           <.0001
+
+                  Correlations of Parameter Estimates
+
+                          Intercept       _rho    _sigma2
+               ---------  ---------  ---------  ---------
+               Intercept   1.000000  -0.025631   0.007912
+               _rho       -0.025631   1.000000  -0.308701
+               _sigma2     0.007912  -0.308701   1.000000
+
+                       PSA-NSA mixtures: SAR-SMA                       3
+                                   16:36 Monday, December 14, 2026
+
+                        The SPATIALREG Procedure
+                             Model: MODEL 1
+                         Dependent Variable: y
+
+                           Model Fit Summary
+
+               Dependent Variable                      y
+               Number of Observations                 60
+               Data Set                       WORK.STEP1
+               Spatial Weights                  WORK.SWM
+               Model                               SARMA
+               Log Likelihood                 -192.43417
+               Maximum Absolute Gradient      8.53267E-6
+               Number of Iterations                   20
+               Optimization Method        Newton-Raphson
+               AIC                             392.86835
+               SBC                             401.24573
+
+                          Algorithm converged.
+
+                          Parameter Estimates
+
+   Parameter  DF   Estimate  Standard Error  t Value  Approx Pr > |t|
+   ---------  --  ---------  --------------  -------  ---------------
+   Intercept   1  -0.164326        1.008180    -0.16           0.8705
+   _rho        1  -0.013181        0.348726    -0.04           0.9698
+   _lambda     1  -0.554927        0.224418    -2.47           0.0134
+   _sigma2     1  42.492518       10.416607     4.08           <.0001
+
+                  Correlations of Parameter Estimates
+
+                    Intercept       _rho    _lambda    _sigma2
+         ---------  ---------  ---------  ---------  ---------
+         Intercept   1.000000   0.008101   0.014253  -0.009601
+         _rho        0.008101   1.000000   0.923858  -0.613863
+         _lambda     0.014253   0.923858   1.000000  -0.667280
+         _sigma2    -0.009601  -0.613863  -0.667280   1.000000
+
+                       PSA-NSA mixtures: SAR-SMA                       4
+                                   16:36 Monday, December 14, 2026
+
+                      Obs          rho       theta
+
+                       1     -0.013181    -0.55493
+

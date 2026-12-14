@@ -1,0 +1,9 @@
+{
+  "_captured_at": "2026-12-14T16:37:08Z",
+  "_captured_run_id": "r_6a4c1bd624024aea9d55220d50200987",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": ["NOTE: 60 records were read from the infile INDATA.", "NOTE: 36 records were read from the infile SPARSEIJ.", "NOTE: The data set WORK.STEP1 has 60 observations and 8 variables.", "NOTE: PROCEDURE UNIVARIATE used"],
+  "log_does_not_contain": ["ERROR:", "[JENNER-ERROR"],
+  "diagnostics": {"parse_warnings": [], "runtime_warnings": []}
+}

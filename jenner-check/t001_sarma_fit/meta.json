@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_sarma_fit",
+  "source_file": "mixture-SARMA-AC_Pgh-pd.sas",
+  "source_blob_sha": "0f148bff967318da52cadfcc01b90fd795d2f303",
+  "source_commit": "cbab4d515d17b0168721a4359fb2cf01dbe4e53d",
+  "notes": "Everything before the PROC IML step: PROC STANDARD/MEANS/UNIVARIATE, the weights-matrix DATA steps and the SAR and SARMA PROC SPATIALREG fits. Only the two filename statements are replaced (autoexec writes a 60-area sample of the repo's CSVs to temp files under the same filerefs; PopDen2 is filled from PopDen)."
+}

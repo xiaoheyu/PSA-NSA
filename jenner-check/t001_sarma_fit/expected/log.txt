@@ -1,0 +1,193 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2          /* 60-area sample of the repo's Repiratory-data-5states.csv and the Rook.csv edges among them,
+3             written to temp files the script reads through its original fileref names */
+4          filename indata temp;
+5          filename sparseij temp;
+6          data _null_; file indata; input; put _infile_; datalines;
+67         ;
+68         run;
+NOTE: Writing to fileref indata (/tmp/work/r_6a4c1bd624024aea9d55220d50200987/work/8306f24f-b26f-497f-84c1-3ae67d7b2493/jenner_temp_INDATA_38623dae61d14900a208fe69bc26aa9d.tmp)
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+69         data _null_; file sparseij; input; put _infile_; datalines;
+106        ;
+107        run;
+NOTE: Writing to fileref sparseij (/tmp/work/r_6a4c1bd624024aea9d55220d50200987/work/8306f24f-b26f-497f-84c1-3ae67d7b2493/jenner_temp_SPARSEIJ_6d835a1fc10a499cbcf80cad1eb57cc6.tmp)
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+108
+109        OPTIONS LINESIZE=72;
+NOTE: Option LINESIZE changed to 72.
+110        TITLE 'PSA-NSA mixtures: SAR-SMA';
+111
+112        data step1; infile indata dlm=','; input EV1 PopDen2 tr_PopDen2 tr_Respira tr_Medin new_id;
+113        if new_id='.' then delete;
+114        y=tr_Respira;
+115        sid=new_id;
+116        run;
+NOTE: Character values have been converted to numeric values at the places given by: (Line):(Column).
+      113:11
+NOTE: Reading from fileref indata (work/8306f24f-b26f-497f-84c1-3ae67d7b2493/jenner_temp_INDATA_38623dae61d14900a208fe69bc26aa9d.tmp)
+
+NOTE: 60 records were read from the infile INDATA.
+NOTE: The data set WORK.STEP1 has 60 observations and 8 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+117        proc standard data=step1 out=step1(replace=yes) mean=0; var y; run;
+
+NOTE: There were 60 observations read from the data set WORK.STEP1.
+NOTE: The data set WORK.STEP1 has 60 observations and 8 variables.
+NOTE: PROCEDURE STANDARD used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+118        proc means noprint; var y; output out=outn n=n; run;
+NOTE: The data set WORK.OUTN has 1 observations and 3 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+119        data outn(replace=yes); set outn(keep=n); run;
+
+NOTE: There were 1 observations read from the data set WORK.OUTN.
+NOTE: The data set WORK.OUTN has 1 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+120        proc univariate data=step1 normal; var y; run;
+NOTE: PROCEDURE UNIVARIATE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+121
+122        data swmo; infile sparseij dlm=','; input NEW_ID NID WEIGHT;
+123        if new_id='.' then delete;
+124        sid=new_id;
+125        weight=1;
+126        drop NEW_ID;
+127        run;
+NOTE: Character values have been converted to numeric values at the places given by: (Line):(Column).
+      123:11
+NOTE: Reading from fileref sparseij (work/8306f24f-b26f-497f-84c1-3ae67d7b2493/jenner_temp_SPARSEIJ_6d835a1fc10a499cbcf80cad1eb57cc6.tmp)
+
+NOTE: 36 records were read from the infile SPARSEIJ.
+NOTE: The data set WORK.SWMO has 36 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+128        data swm; set swmo(keep=sid); set swmo(keep=nid); set swmo(keep=weight); run;
+
+NOTE: There were 36 observations read from the data set WORK.SWMO.
+NOTE: There were 36 observations read from the data set WORK.SWMO.
+NOTE: There were 36 observations read from the data set WORK.SWMO.
+NOTE: The data set WORK.SWM has 36 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+129
+130        proc spatialreg data=step1 Wmat=swm corrb; model y = /type=SAR; spatialid sid; run;
+NOTE: PROCEDURE SPATIALREG used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+131        ods trace on;
+132        proc spatialreg data=step1 Wmat=swm corrb; model y = /type=SARMA; spatialid sid; output out=outsar pred=yhat resid=yr;
+133        ods output parameterestimates=outparms;
+134        run;
+Output Added:
+-------------
+Name:       FitSummary
+Label:      Model Fit Summary
+Path:       Spatialreg.FitSummary
+-------------
+Output Added:
+-------------
+Name:       ConvergenceStatus
+Label:      ConvergenceStatus
+Path:       Spatialreg.ConvergenceStatus
+-------------
+Output Added:
+-------------
+Name:       ParameterEstimates
+Label:      Parameter Estimates
+Path:       Spatialreg.ParameterEstimates
+-------------
+Output Added:
+-------------
+Name:       CorrB
+Label:      Correlations of Parameter Estimates
+Path:       Spatialreg.CorrB
+-------------
+NOTE: The data set WORK.OUTSAR has 60 observations and 10 variables.
+NOTE: PROCEDURE SPATIALREG used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.03 seconds
+      
+
+135        ods trace off;
+136        proc transpose data=outparms out=outsa prefix=rho; var estimate; run;
+NOTE: The data set WORK.OUTSA has 1 observations and 5 variables.
+NOTE: PROCEDURE TRANSPOSE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+137        data outsa(replace=yes); set outsa; rho=rho2; theta=rho3; drop rho1-rho4 _name_; run;
+
+NOTE: There were 1 observations read from the data set WORK.OUTSA.
+NOTE: The data set WORK.OUTSA has 1 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+138        proc print data=outsa; run;
+
+NOTE: There were 1 observations read from the data set WORK.OUTSA.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+139
+140        data outsar(replace=yes); set outsar(keep=y); set outsar(keep=yhat); run;
+
+NOTE: There were 60 observations read from the data set WORK.OUTSAR.
+NOTE: There were 60 observations read from the data set WORK.OUTSAR.
+NOTE: The data set WORK.OUTSAR has 60 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+141        data sparseij; set swm(keep=sid nid); run;
+
+NOTE: There were 36 observations read from the data set WORK.SWM.
+NOTE: The data set WORK.SPARSEIJ has 36 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
